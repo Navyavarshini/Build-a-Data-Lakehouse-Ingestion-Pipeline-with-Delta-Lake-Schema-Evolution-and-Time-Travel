@@ -1,0 +1,25 @@
+services:
+  explorer:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    container_name: lakehouse-explorer
+
+    ports:
+      - "5000:5000"
+      - "3000:3000"
+
+    volumes:
+      - ./data:/app/data
+
+    environment:
+      - FLASK_ENV=production
+
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+
+    restart: unless-stopped
